@@ -1,0 +1,78 @@
+# 🚀 DevOps InsightBot (Groq + Streamlit)
+
+**AI-powered DevOps analysis tool** that identifies bottlenecks and suggests process improvements from your sprint metrics — built with [Streamlit](https://streamlit.io/) and powered by [Groq's LLaMA 3](https://console.groq.com).
+
+---
+
+## 📊 What It Does
+
+This tool analyzes team productivity by reading your sprint metrics (such as PR review time, MTTR, test coverage, etc.) and returns:
+
+- 📌 A concise **summary** of the sprint’s performance
+- 🛑 **Critical bottlenecks** affecting your delivery
+- ✅ **Actionable process improvements** the team can implement
+
+It’s like having a DevOps consultant embedded in your team.
+
+---
+
+## 🧠 Powered By
+
+- 🧠 **Model**: `llama3-70b-8192` via Groq API (ultra-fast LLM inference)
+- 🛠️ **Frontend**: Python + [Streamlit](https://streamlit.io)
+- 📦 **Packaging**: `.env` for secure API key management
+
+---
+
+## 📋 Features
+
+- 📥 Paste your Sprint Metrics Report
+- 💡 Instantly get bottleneck insights and improvements
+- 📎 Copy or download results as markdown
+- 🔐 Safe local environment with `.env` key protection
+
+---
+
+## 🖼️ Screenshot
+
+> ![InsightBot Screenshot](https://user-images.githubusercontent.com/your-user/screenshot.png)  
+> _(Optional: add screenshot after deployment or local run)_
+
+---
+
+## 🛠️ How to Run Locally
+
+### 1. Clone the Repo
+
+```bash
+git clone https://github.com/your-username/devops-insightbot.git
+cd devops-insightbot
+
+pip install -r requirements.txt
+
+
+GROQ_API_KEY=your-actual-groq-api-key
+
+streamlit run main.py
+
+
+
+
+===============================================================
+SPRINT METRICS REPORT - TEAM ALPHA
+===============================================================
+KEY METRICS
+- Deployment Frequency: 2/week
+- Build Success Rate: 78%
+- PR Review Time: 3.6 days
+- Lead Time for Changes: 5.1 days
+- MTTR (Mean Time to Recovery): 2.2 days
+
+DETAILED METRICS
+- Story Points Completed: 42
+- Team Size: 6 Engineers
+- Avg PRs per Engineer: 6
+- Test Coverage: 71%
+- Flaky Tests: 17%
+- Failed Builds: 13
+
