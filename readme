@@ -1,63 +1,130 @@
-# 🚀 DevOps InsightBot (Groq + Streamlit)
+# 🚀 DevOps InsightBot
 
-**AI-powered DevOps analysis tool** that identifies bottlenecks and suggests process improvements from your sprint metrics — built with [Streamlit](https://streamlit.io/) and powered by [Groq's LLaMA 3](https://console.groq.com).
-
----
-
-## 📊 What It Does
-
-This tool analyzes team productivity by reading your sprint metrics (such as PR review time, MTTR, test coverage, etc.) and returns:
-
-- 📌 A concise **summary** of the sprint’s performance
-- 🛑 **Critical bottlenecks** affecting your delivery
-- ✅ **Actionable process improvements** the team can implement
-
-It’s like having a DevOps consultant embedded in your team.
+An AI-powered productivity analyzer that detects bottlenecks in DevOps workflows using metrics from GitHub, Jira, and your custom sprint reports. Generates insightful recommendations and sends them to Slack for real-time collaboration.
 
 ---
 
-## 🧠 Powered By
+## ✨ Features
 
-- 🧠 **Model**: `llama3-70b-8192` via Groq API (ultra-fast LLM inference)
-- 🛠️ **Frontend**: Python + [Streamlit](https://streamlit.io)
-- 📦 **Packaging**: `.env` for secure API key management
-
----
-
-## 📋 Features
-
-- 📥 Paste your Sprint Metrics Report
-- 💡 Instantly get bottleneck insights and improvements
-- 📎 Copy or download results as markdown
-- 🔐 Safe local environment with `.env` key protection
+- 🔍 **AI Bottleneck Detection** via Groq (LLaMA3-70B)
+- 📊 **Metrics Analysis** from GitHub PRs & Jira Sprint Reports
+- 📬 **Slack Integration** to send reports to your team
+- 📋 **Copy & Download** AI reports for documentation
+- 🖥️ Built with **Streamlit**, integrated with real DevOps tooling
 
 ---
 
-## 🖼️ Screenshot
-
-> ![InsightBot Screenshot](https://user-images.githubusercontent.com/your-user/screenshot.png)  
-> _(Optional: add screenshot after deployment or local run)_
-
----
-
-## 🛠️ How to Run Locally
-
-### 1. Clone the Repo
+## 🛠️ Installation
 
 ```bash
-git clone https://github.com/your-username/devops-insightbot.git
-cd devops-insightbot
+# Clone the repo
+git clone https://github.com/YOUR_USERNAME/devops_insightbot.git
+cd devops_insightbot
 
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate   # On Windows
+# source venv/bin/activate   # On macOS/Linux
+
+# Install dependencies
 pip install -r requirements.txt
+🔐 Setup Environment Variables
+Create a .env file in the root of the project and paste the following:
 
+env
+Copy
+Edit
+# Groq AI
+GROQ_API_KEY=your_groq_api_key_here
 
-GROQ_API_KEY=your-actual-groq-api-key
+# GitHub API
+GITHUB_TOKEN=your_github_token_here
+GITHUB_REPO=username/repository-name
 
+# Jira API
+JIRA_EMAIL=your_email@example.com
+JIRA_API_TOKEN=your_jira_api_token_here
+JIRA_BASE_URL=https://yourcompany.atlassian.net
+JIRA_PROJECT_KEY=ABC
+
+# Slack Bot
+SLACK_BOT_TOKEN=xoxb-your-slack-bot-token
+SLACK_CHANNEL_ID=C0XXXXXXX
+🔑 How to Get API Keys
+🧠 Groq API Key
+Go to https://console.groq.com
+
+Create a free account
+
+Go to API Keys and generate one
+
+Use it as GROQ_API_KEY
+
+🐙 GitHub Personal Access Token
+Go to GitHub Developer Settings
+
+Click "Fine-grained tokens" > "Generate new token"
+
+Select repo access (e.g., repo, pull_requests, read:org)
+
+Copy and paste into GITHUB_TOKEN
+
+To find your repo name:
+
+bash
+Copy
+Edit
+git remote -v
+📌 Jira API Key
+Go to https://id.atlassian.com/manage/api-tokens
+
+Generate a new token
+
+Use the same email you use to log in to Jira as JIRA_EMAIL
+
+Use your Jira project’s key, like ABC, for JIRA_PROJECT_KEY
+
+Your base URL should look like:
+
+arduino
+Copy
+Edit
+https://your-company-name.atlassian.net
+💬 Slack Bot Token
+Go to https://api.slack.com/apps
+
+Create a new app > From Scratch
+
+Enable these scopes under OAuth & Permissions:
+
+chat:write
+
+channels:read
+
+Install to workspace and copy the Bot User OAuth Token
+
+Go to your Slack channel > click on it > “Copy Channel ID”
+
+Use it for SLACK_CHANNEL_ID
+
+🚀 Running the App
+bash
+Copy
+Edit
 streamlit run main.py
+💡 How to Use
+📋 Paste your sprint report in the input box OR fetch metrics from GitHub/Jira
 
+🧠 Click "Analyze with AI"
 
+📬 Send it to Slack or copy/download the report for docs
 
+📘 Use the “How to Use” section inside the app for reference
 
+📝 Sample Sprint Metrics Input
+text
+Copy
+Edit
 ===============================================================
 SPRINT METRICS REPORT - TEAM ALPHA
 ===============================================================
@@ -75,4 +142,83 @@ DETAILED METRICS
 - Test Coverage: 71%
 - Flaky Tests: 17%
 - Failed Builds: 13
+🖥️ Technologies Used
+🐍 Python
 
+🌐 Streamlit
+
+🧠 Groq (LLaMA3)
+
+🐙 GitHub REST API
+
+📌 Jira Agile API
+
+💬 Slack API
+
+📦 .env via python-dotenv
+
+📤 Export Features
+📋 Copy report to clipboard
+
+⬇️ Download report as .txt
+
+📬 One-click send to Slack
+
+🛡️ Important
+Never commit your .env file to GitHub!
+
+Always use .gitignore to exclude secrets:
+
+bash
+Copy
+Edit
+.env
+venv/
+__pycache__/
+*.pyc
+.streamlit/
+🏁 Roadmap
+✅ UI Polish (Chapter 6)
+
+✅ DevOps tool integrations
+
+⏳ PDF export (optional)
+
+⏳ Streamlit Cloud deployment
+
+⏳ GitHub CI for linting & test automation
+
+📸 Screenshots
+Add screenshots of:
+
+The Streamlit UI
+
+Slack message preview
+
+AI-generated report
+
+🤝 Contributing
+PRs are welcome! Fork the repo and submit your changes via feature branches.
+
+📄 License
+MIT License © 2025 Kolli Krupa Johnson
+
+yaml
+Copy
+Edit
+
+---
+
+## ✅ Next Steps:
+
+Now that your README is ready:
+
+### 🔁 1. Save this as `README.md`
+Place it in the root of your repo.
+
+### 💾 2. Commit & Push
+
+```bash
+git add README.md
+git commit -m "📘 Update README with full setup, API keys, usage, and features"
+git push origin main

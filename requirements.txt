@@ -3,3 +3,8 @@ python-dotenv
 google-generativeai
 openai
 groq
+pygithub
+requests
+pandas
+slack_sdk
+paperclip
